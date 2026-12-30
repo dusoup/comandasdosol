@@ -1,0 +1,21 @@
+{
+  "name": "comanda",
+  "version": "1.0.0",
+  "description": "Comandas para restaurante: garçom, cozinha, balcão e caixa pelo Wi-Fi, sem depender da internet",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "test": "node --no-warnings --test test/*.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "exe": "node scripts/exe.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "postject": "1.0.0-alpha.6",
+    "rcedit": "4.0.1"
+  }
+}

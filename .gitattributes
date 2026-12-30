@@ -1,0 +1,3 @@
+* text=auto eol=lf
+LEIA-ME.txt text eol=crlf
+*.iss text eol=crlf

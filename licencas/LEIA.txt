@@ -1,0 +1,6 @@
+Componentes de terceiros usados neste sistema:
+- Node.js (licença MIT e outras): https://nodejs.org
+- Preact (MIT) e HTM (Apache 2.0)
+- qrcode-generator, de Kazuhiko Arase (MIT)
+- Imagens da base: Fluent Emoji, da Microsoft (MIT), via @lobehub/fluent-emoji-3d
+- Fontes Archivo, Figtree, Fraunces, Josefin Sans, Nunito, Oswald, Marcellus e Chango (SIL Open Font License)
