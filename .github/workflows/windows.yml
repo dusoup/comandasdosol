@@ -63,4 +63,8 @@ jobs:
         run: |
           Copy-Item dist\Comanda.exe dist\Comanda-Portatil.exe
           (Get-Content dist\SHA256.txt) -replace 'Comanda\.exe','Comanda-Portatil.exe' | Set-Content dist\SHA256.txt
-          gh release create $env:GITHUB_REF_NAME dist/Comanda-Instalador.exe dist/Comanda-Portatil.exe dist/SHA256.txt --title "Comanda $env:GITHUB_REF_NAME" --notes-file instalador/NOTAS.md
+          $f = 'dist/Comanda-Instalador.exe','dist/Comanda-Portatil.exe','dist/SHA256.txt'
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE) { gh release create $env:GITHUB_REF_NAME @f --title "Comanda $env:GITHUB_REF_NAME" --notes-file instalador/NOTAS.md }
+          else { gh release upload $env:GITHUB_REF_NAME @f --clobber; if (-not $LASTEXITCODE) { gh release edit $env:GITHUB_REF_NAME --title "Comanda $env:GITHUB_REF_NAME" --notes-file instalador/NOTAS.md } }
+          exit $LASTEXITCODE

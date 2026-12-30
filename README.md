@@ -45,7 +45,7 @@ npm ci && npm run exe   # no Windows, gera dist/Comanda.exe
 | `src/` | Impressora térmica e NFC-e |
 | `instalador/` | Instalador do Windows (Inno Setup) |
 
-Para lançar uma versão, mude `version` no `package.json` e envie a tag `vX.Y.Z`: o GitHub testa no Windows, monta o instalador e publica a release.
+Para lançar uma versão, mude `version` no `package.json` e crie a release `vX.Y.Z` (ou envie a tag): o GitHub testa no Windows, monta o instalador e anexa os arquivos à release.
 
 ## Licença
 
