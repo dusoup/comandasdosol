@@ -4,6 +4,8 @@
 
 Testar antes de instalar: https://dusoup.github.io/comandasdosol/
 
+**Na 1.0.1:** o programa passa a se chamar Comandas do Sol. Quem instalou a 1.0.0 pode instalar por cima: os dados continuam.
+
 **Nesta versão**
 - Mesas, pedidos, cozinha, balcão, retirada, caixa, equipe e relatórios, funcionando sem internet
 - Impressoras térmicas pela rede ou USB

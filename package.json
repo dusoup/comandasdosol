@@ -1,6 +1,6 @@
 {
   "name": "comanda",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Comandas para restaurante: garçom, cozinha, balcão e caixa pelo Wi-Fi, sem depender da internet",
   "private": true,
   "type": "module",
