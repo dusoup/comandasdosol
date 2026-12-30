@@ -2,7 +2,7 @@
 
 Sistema de comandas para restaurante, bar e lanchonete. Roda num computador do próprio restaurante e atende celulares, tablets e telas pelo Wi-Fi. **Os pedidos continuam funcionando sem internet.**
 
-- **[Baixar para Windows](https://github.com/dusoup/comandasdosol/releases/latest)**: `ComandasDoSol-Instalador.exe`
+- **[Baixar para Windows](https://github.com/dusoup/comandasdosol/raw/main/download/ComandasDoSol-Instalador.exe)**: `ComandasDoSol-Instalador.exe`, também nas [releases](https://github.com/dusoup/comandasdosol/releases/latest)
 - **[Testar a demonstração](https://dusoup.github.io/comandasdosol/)**: no navegador, com dados de exemplo
 
 ## O que faz
@@ -43,6 +43,7 @@ npm ci && npm run exe   # no Windows, gera dist/ComandasDoSol.exe
 | `public/` | Telas, em Preact, sem etapa de compilação |
 | `server.js` | Servidor, login, SQLite, tempo real e cópia de segurança |
 | `src/` | Impressora térmica e NFC-e |
+| `download/` | Instalador pronto da última versão |
 | `instalador/` | Instalador do Windows (Inno Setup) |
 
 Para lançar uma versão, mude `version` no `package.json` e crie a release `vX.Y.Z` (ou envie a tag): o GitHub testa no Windows, monta o instalador e anexa os arquivos à release.
