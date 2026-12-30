@@ -34,4 +34,4 @@ export function danfeDoc(s, f, rec, n) {
     ...(n.qr ? [{ k: 'qr', t: n.qr }] : []), ...(f.trib ? [c(`Tributos aproximados R$ ${m(Math.round(total * f.trib / 100))} (Lei 12.741/2012)`)] : []), ...(off && t.service ? [hr, lr('Taxa de serviço, fora da nota', m(t.service))] : []),
   ];
 }
-export const testDoc = (s, name) => [c(s.name, { big: 1, b: 1 }), c(`Teste da impressora: ${name}`), hr, lr('Esquerda', 'Direita'), l('Acentos: ação, pão, café, três'), hr, { k: 'qr', t: 'https://github.com/dusoup/comanda' }, c('Se o corte e o QR saíram bem, está pronta.')];
+export const testDoc = (s, name) => [c(s.name, { big: 1, b: 1 }), c(`Teste da impressora: ${name}`), hr, lr('Esquerda', 'Direita'), l('Acentos: ação, pão, café, três'), hr, { k: 'qr', t: 'https://github.com/dusoup/comandasdosol' }, c('Se o corte e o QR saíram bem, está pronta.')];

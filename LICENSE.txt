@@ -1,0 +1,23 @@
+﻿COMANDA - TODOS OS DIREITOS RESERVADOS
+Copyright (c) 2026 Eduardo (github.com/dusoup)
+
+Este software não é de código aberto. O código está visível apenas para consulta.
+
+É PERMITIDO:
+- baixar, instalar e usar o programa oficial, distribuído pelo autor na página de
+  releases deste repositório, na operação do seu próprio estabelecimento;
+- ler o código neste repositório.
+
+NÃO É PERMITIDO, sem autorização por escrito do autor:
+- modificar, adaptar ou traduzir o código ou o programa;
+- reutilizar o código, as telas ou partes deles em outro projeto, gratuito ou pago;
+- copiar, redistribuir, vender, alugar, sublicenciar ou oferecer como serviço;
+- remover ou alterar avisos de autoria.
+
+Os componentes de terceiros listados na pasta "licencas" continuam sob as licenças
+dos seus próprios autores, que não são limitadas por este aviso.
+
+O programa é fornecido no estado em que se encontra, sem garantia, na medida permitida
+pela lei. Quem usa é responsável por conferir valores, dados fiscais e notas emitidas.
+
+Para pedir autorização, abra uma issue em https://github.com/dusoup/comandasdosol

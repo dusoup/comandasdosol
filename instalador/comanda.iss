@@ -7,7 +7,7 @@ AppId={{6B0B0F3B-3A0D-4C52-9C5E-6D3E0B7C1A54}
 AppName=Comanda
 AppVersion={#Versao}
 AppPublisher=dusoup
-AppPublisherURL=https://github.com/dusoup/comanda
+AppPublisherURL=https://github.com/dusoup/comandasdosol
 DefaultDirName={autopf}\Comanda
 DisableProgramGroupPage=yes
 DisableDirPage=auto
@@ -17,6 +17,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=..\dist
 OutputBaseFilename=Comanda-Instalador
+LicenseFile=..\LICENSE.txt
 SetupIconFile=comanda.ico
 UninstallDisplayIcon={app}\Comanda.exe
 Compression=lzma2
@@ -31,6 +32,7 @@ Name: "inicio"; Description: "Abrir o Comanda junto com o Windows"
 [Files]
 Source: "..\dist\Comanda.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LEIA-ME.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\licencas\*"; DestDir: "{app}\licencas"; Flags: ignoreversion
 [Icons]
 Name: "{autoprograms}\Comanda"; Filename: "{app}\Comanda.exe"

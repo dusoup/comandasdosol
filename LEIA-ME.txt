@@ -47,3 +47,5 @@ COMANDA - COMO USAR
 
 8. ESQUECI A SENHA DO ADMINISTRADOR
    Encerre o Comanda e abra, no menu Iniciar, "Comanda - redefinir senha do administrador".
+
+Todos os direitos reservados. Não é permitido modificar nem reutilizar. Veja LICENSE.txt.

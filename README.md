@@ -2,8 +2,8 @@
 
 Sistema de comandas para restaurante, bar e lanchonete. Roda num computador do próprio restaurante e atende celulares, tablets e telas pelo Wi-Fi. **Os pedidos continuam funcionando sem internet.**
 
-- **[Baixar para Windows](https://github.com/dusoup/comanda/releases/latest)**: `Comanda-Instalador.exe`
-- **[Testar a demonstração](https://dusoup.github.io/comanda/)**: no navegador, com dados de exemplo
+- **[Baixar para Windows](https://github.com/dusoup/comandasdosol/releases/latest)**: `Comanda-Instalador.exe`
+- **[Testar a demonstração](https://dusoup.github.io/comandasdosol/)**: no navegador, com dados de exemplo
 
 ## O que faz
 
@@ -46,5 +46,9 @@ npm ci && npm run exe   # no Windows, gera dist/Comanda.exe
 | `instalador/` | Instalador do Windows (Inno Setup) |
 
 Para lançar uma versão, mude `version` no `package.json` e envie a tag `vX.Y.Z`: o GitHub testa no Windows, monta o instalador e publica a release.
+
+## Licença
+
+**Todos os direitos reservados. Não é permitido modificar nem reutilizar este código**, inteiro ou em partes, sem autorização por escrito do autor. Você pode baixar e usar o programa oficial no seu estabelecimento. O texto completo está em [LICENSE.txt](LICENSE.txt).
 
 As licenças dos componentes de terceiros estão em [`licencas/`](licencas/LEIA.txt).

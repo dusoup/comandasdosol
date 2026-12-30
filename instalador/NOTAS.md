@@ -2,7 +2,7 @@
 
 `Comanda-Portatil.exe` é o mesmo programa sem instalação. Nele, o Firewall do Windows pede para liberar os celulares na primeira vez.
 
-Testar antes de instalar: https://dusoup.github.io/comanda/
+Testar antes de instalar: https://dusoup.github.io/comandasdosol/
 
 **Nesta versão**
 - Mesas, pedidos, cozinha, balcão, retirada, caixa, equipe e relatórios, funcionando sem internet
@@ -11,3 +11,5 @@ Testar antes de instalar: https://dusoup.github.io/comanda/
 - Seletor de cor da marca com código hex e 10 temas
 
 A NFC-e vem desligada. Teste em homologação, com os códigos do seu contador, antes de usar em produção.
+
+Todos os direitos reservados: não é permitido modificar, reutilizar nem redistribuir. Veja o `LICENSE.txt`.
