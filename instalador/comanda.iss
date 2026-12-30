@@ -1,4 +1,4 @@
-; Instalador do Comanda (Inno Setup 6). A versão chega por /DVersao=x.y.z
+﻿; Instalador do Comanda (Inno Setup 6). A versão chega por /DVersao=x.y.z
 #ifndef Versao
   #define Versao "0.0.0"
 #endif
