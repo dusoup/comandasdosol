@@ -57,7 +57,7 @@ public class Raw{[StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]pu
 [DllImport("winspool.drv",SetLastError=true)]static extern bool EndPagePrinter(IntPtr h);
 [DllImport("winspool.drv",SetLastError=true)]static extern bool WritePrinter(IntPtr h,byte[] b,int c,out int w);
 static void Ck(bool ok){if(!ok)throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());}
-public static void Send(string p,byte[] b){IntPtr h;Ck(OpenPrinterW(p,out h,IntPtr.Zero));try{D d=new D();d.n="Comanda";d.t="RAW";Ck(StartDocPrinterW(h,1,d)!=0);Ck(StartPagePrinter(h));int w;Ck(WritePrinter(h,b,b.Length,out w));Ck(w==b.Length);EndPagePrinter(h);EndDocPrinter(h);}finally{ClosePrinter(h);}}}
+public static void Send(string p,byte[] b){IntPtr h;Ck(OpenPrinterW(p,out h,IntPtr.Zero));try{D d=new D();d.n="Comandas do Sol";d.t="RAW";Ck(StartDocPrinterW(h,1,d)!=0);Ck(StartPagePrinter(h));int w;Ck(WritePrinter(h,b,b.Length,out w));Ck(w==b.Length);EndPagePrinter(h);EndDocPrinter(h);}finally{ClosePrinter(h);}}}
 '@
 [Raw]::Send($env:COMANDA_IMPRESSORA,[IO.File]::ReadAllBytes($env:COMANDA_ARQUIVO))`;
 const run = (cmd, args, env) => new Promise((ok, no) => execFile(cmd, args, { env: { ...process.env, ...env }, timeout: 30e3, windowsHide: true }, (e, out) => (e ? no(e) : ok(out))));

@@ -1,10 +1,10 @@
-COMANDA - COMO USAR
+COMANDAS DO SOL - COMO USAR
 
 1. INSTALAR
    - Escolha um computador com Windows 10 ou 11 (64 bits) que fique ligado no expediente.
-   - Abra "Comanda-Instalador.exe". O Windows pode avisar que o programa é desconhecido:
+   - Abra "ComandasDoSol-Instalador.exe". O Windows pode avisar que o programa é desconhecido:
      clique em "Mais informações" e "Executar assim mesmo".
-   - Deixe marcado "Abrir o Comanda junto com o Windows".
+   - Deixe marcado "Abrir o Comandas do Sol junto com o Windows".
    - O navegador abre sozinho. Crie a conta do administrador.
    O programa não tem janela própria: ele fica rodando e você usa pelo navegador.
    Para abrir a tela de novo, use o atalho. Para fechar de vez: Gestão > Sistema > Encerrar.
@@ -42,10 +42,10 @@ COMANDA - COMO USAR
    - Use uma senha de Wi-Fi para a equipe e outra para os clientes.
    - Os dados ficam na pasta mostrada em Gestão > Sistema, com uma cópia por dia em "copias".
      Copie essa pasta para um pen drive de vez em quando. Atualizar o programa não apaga nada.
-   - Para restaurar uma cópia: encerre o Comanda, apague comanda.db-wal e comanda.db-shm,
+   - Para restaurar uma cópia: encerre o Comandas do Sol, apague comanda.db-wal e comanda.db-shm,
      e coloque a cópia no lugar de comanda.db.
 
 8. ESQUECI A SENHA DO ADMINISTRADOR
-   Encerre o Comanda e abra, no menu Iniciar, "Comanda - redefinir senha do administrador".
+   Encerre o Comandas do Sol e abra, no menu Iniciar, "Comandas do Sol - redefinir senha do administrador".
 
 Todos os direitos reservados. Não é permitido modificar nem reutilizar. Veja LICENSE.txt.

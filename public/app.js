@@ -11,7 +11,7 @@ export const vals = o => Object.values(o);
 const byTable = (a, b) => a.order - b.order;
 
 // ---------- entrada ----------
-function Brand({ s }) { return html`<div class="brand">${s?.logo && html`<img src=${s.logo} alt="" />`}<b>${s?.name || 'Comanda'}</b></div>`; }
+function Brand({ s }) { return html`<div class="brand">${s?.logo && html`<img src=${s.logo} alt="" />`}<b>${s?.name || 'Comandas do Sol'}</b></div>`; }
 
 function Entry() {
   const p = store.pub, [who, setWho] = useState(null), [pin, setPin] = useState(''), [err, setErr] = useState(''), [f, setF] = useState({ company: '', name: '', pin: '' });

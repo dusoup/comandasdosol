@@ -1,4 +1,4 @@
-// Servidor do Comanda. Roda num computador do restaurante e atende os aparelhos pelo Wi-Fi.
+// Servidor do Comandas do Sol. Roda num computador do restaurante e atende os aparelhos pelo Wi-Fi.
 // Não usa internet nem precisa instalar pacotes.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -15,9 +15,10 @@ import { listPrinters, send } from './src/printer.js';
 import { buildNfce, cancel, notePayments, recheck, transmit } from './src/fiscal.js';
 import pkg from './package.json' with { type: 'json' };
 
-const EXE = sea.isSea(); // dentro do Comanda.exe, as telas vêm embutidas no próprio arquivo
+const EXE = sea.isSea(); // dentro do ComandasDoSol.exe, as telas vêm embutidas no próprio arquivo
 const ROOT = EXE ? path.dirname(process.execPath) : path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(ROOT, 'public');
+// A pasta dos dados continua "Comanda" para não perder o que já foi cadastrado.
 const DATA = process.env.COMANDA_DADOS || (EXE ? path.join(process.env.LOCALAPPDATA || os.homedir(), 'Comanda', 'dados') : path.join(ROOT, 'dados'));
 const FOTOS = path.join(DATA, 'fotos'), BKP = path.join(DATA, 'copias');
 let PORT = Number(process.env.PORT) || 8090;
@@ -30,9 +31,9 @@ if (EXE) { // sem janela preta: o que seria escrito nela vai para um arquivo
 }
 function box(msg) { // aviso na tela do Windows
   if (process.platform !== 'win32' || !EXE || process.env.COMANDA_SEM_NAVEGADOR) return;
-  spawnSync('powershell.exe', ['-NoProfile', '-Command', 'Add-Type -AssemblyName System.Windows.Forms;[void][Windows.Forms.MessageBox]::Show($env:COMANDA_MSG,"Comanda")'], { env: { ...process.env, COMANDA_MSG: msg }, windowsHide: true });
+  spawnSync('powershell.exe', ['-NoProfile', '-Command', 'Add-Type -AssemblyName System.Windows.Forms;[void][Windows.Forms.MessageBox]::Show($env:COMANDA_MSG,"Comandas do Sol")'], { env: { ...process.env, COMANDA_MSG: msg }, windowsHide: true });
 }
-process.on('uncaughtException', e => { console.error(e); box(`O Comanda parou por um erro: ${e.message}\nDetalhes em ${path.join(DATA, 'comanda.log')}`); process.exit(1); });
+process.on('uncaughtException', e => { console.error(e); box(`O Comandas do Sol parou por um erro: ${e.message}\nDetalhes em ${path.join(DATA, 'comanda.log')}`); process.exit(1); });
 
 // ---------- banco ----------
 const db = new DatabaseSync(path.join(DATA, 'comanda.db'));
@@ -102,7 +103,7 @@ function whoIs(req) {
 // ---------- redefinir senha pelo computador ----------
 if (process.argv.includes('--redefinir-senha')) {
   const adm = Object.values(state.users).find(u => u.role === 'admin' && u.active);
-  if (!adm) { console.log('Ainda não existe administrador. Abra o sistema normalmente para criar.'); box('Ainda não existe administrador. Abra o Comanda normalmente para criar.'); }
+  if (!adm) { console.log('Ainda não existe administrador. Abra o sistema normalmente para criar.'); box('Ainda não existe administrador. Abra o Comandas do Sol normalmente para criar.'); }
   else {
     const pin = String(crypto.randomInt(100000, 1000000)); setPin(adm.id, pin);
     if (EXE) box(`Nova senha de ${adm.name}: ${pin}\n\nEntre com ela e troque em Gestão, Equipe.`); else console.log(`\nNova senha de ${adm.name}: ${pin}\nEntre com ela e troque em Gestão > Equipe.\n`);
@@ -314,7 +315,7 @@ async function api(req, res, url) {
     try { await cancel(n, token(n.env), why); } catch (e) { throw new Erro(e.name === 'TypeError' || e.name === 'TimeoutError' ? 'Sem internet para cancelar a nota. Tente de novo.' : e.message); }
     put('notas', { ...n, status: 'cancelada', msg: why, by: me.name }); return json(res, 200, { ok: true });
   }
-  if (p === 'stop' && post) { manager(); if (!LOOP.test(ip)) throw new Erro('Encerre pelo computador onde o Comanda está instalado.'); json(res, 200, { ok: true }); setTimeout(() => { db.close(); process.exit(0); }, 300); return; }
+  if (p === 'stop' && post) { manager(); if (!LOOP.test(ip)) throw new Erro('Encerre pelo computador onde o Comandas do Sol está instalado.'); json(res, 200, { ok: true }); setTimeout(() => { db.close(); process.exit(0); }, 300); return; }
   if (p === 'backup') {
     manager();
     const f = path.join(DATA, `baixar-${newId()}.db`);
@@ -342,12 +343,12 @@ const openBrowser = u => { if (process.platform === 'win32' && !process.env.COMA
 server.on('error', async e => {
   if (e.code !== 'EADDRINUSE') throw e;
   const j = await fetch(`http://127.0.0.1:${PORT}/api/public`, { signal: AbortSignal.timeout(3000) }).then(r => r.json()).catch(() => null);
-  if (j?.app === 'comanda') { console.log('O Comanda já está aberto neste computador.'); openBrowser(`http://localhost:${PORT}`); setTimeout(() => process.exit(0), 1500); }
+  if (j?.app === 'comanda') { console.log('O Comandas do Sol já está aberto neste computador.'); openBrowser(`http://localhost:${PORT}`); setTimeout(() => process.exit(0), 1500); }
   else if (PORT < 8099) { PORT++; listen(); } else throw e; // outro programa usa essa porta
 });
 const listen = () => server.listen(PORT, '0.0.0.0');
 server.on('listening', () => {
-  console.log(`\n  COMANDA ${pkg.version} está funcionando.\n\n  Neste computador:  http://localhost:${PORT}`);
+  console.log(`\n  COMANDAS DO SOL ${pkg.version} está funcionando.\n\n  Neste computador:  http://localhost:${PORT}`);
   for (const a of addresses()) console.log(`  Celulares e tablets no mesmo Wi-Fi:  ${a}`);
   console.log(''); if (!process.argv.includes('--quieto')) openBrowser(`http://localhost:${PORT}`);
 });

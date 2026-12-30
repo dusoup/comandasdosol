@@ -22,7 +22,7 @@ jobs:
       - run: npm ci
       - name: Testar o código
         run: npm test
-      - name: Montar o Comanda.exe
+      - name: Montar o ComandasDoSol.exe
         run: npm run exe
       - name: Criar impressora de teste
         run: |
@@ -40,31 +40,31 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
       - name: Instalar e testar o programa instalado
         run: |
-          $p = Start-Process dist\Comanda-Instalador.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          $p = Start-Process dist\ComandasDoSol-Instalador.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
           if ($p.ExitCode) { throw "Instalador saiu com $($p.ExitCode)" }
-          netsh advfirewall firewall show rule name="Comanda"; if ($LASTEXITCODE) { exit 1 }
-          $env:COMANDA_EXE = "$env:ProgramFiles\Comanda\Comanda.exe"
+          netsh advfirewall firewall show rule name="Comandas do Sol"; if ($LASTEXITCODE) { exit 1 }
+          $env:COMANDA_EXE = "$env:ProgramFiles\Comandas do Sol\ComandasDoSol.exe"
           $env:COMANDA_IMPRESSORA_TESTE = 'Térmica de teste'
           npm test; if ($LASTEXITCODE) { exit 1 }
       - run: |
-          Get-FileHash dist\Comanda.exe, dist\Comanda-Instalador.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist\SHA256.txt
+          Get-FileHash dist\ComandasDoSol.exe, dist\ComandasDoSol-Instalador.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist\SHA256.txt
           Get-Content dist\SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
           name: comanda-windows
           path: |
-            dist/Comanda-Instalador.exe
-            dist/Comanda.exe
+            dist/ComandasDoSol-Instalador.exe
+            dist/ComandasDoSol.exe
             dist/SHA256.txt
       - name: Publicar a release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          Copy-Item dist\Comanda.exe dist\Comanda-Portatil.exe
-          (Get-Content dist\SHA256.txt) -replace 'Comanda\.exe','Comanda-Portatil.exe' | Set-Content dist\SHA256.txt
-          $f = 'dist/Comanda-Instalador.exe','dist/Comanda-Portatil.exe','dist/SHA256.txt'
+          Copy-Item dist\ComandasDoSol.exe dist\ComandasDoSol-Portatil.exe
+          (Get-Content dist\SHA256.txt) -replace 'ComandasDoSol\.exe','ComandasDoSol-Portatil.exe' | Set-Content dist\SHA256.txt
+          $f = 'dist/ComandasDoSol-Instalador.exe','dist/ComandasDoSol-Portatil.exe','dist/SHA256.txt'
           gh release view $env:GITHUB_REF_NAME *> $null
-          if ($LASTEXITCODE) { gh release create $env:GITHUB_REF_NAME @f --title "Comanda $env:GITHUB_REF_NAME" --notes-file instalador/NOTAS.md }
-          else { gh release upload $env:GITHUB_REF_NAME @f --clobber; if (-not $LASTEXITCODE) { gh release edit $env:GITHUB_REF_NAME --title "Comanda $env:GITHUB_REF_NAME" --notes-file instalador/NOTAS.md } }
+          if ($LASTEXITCODE) { gh release create $env:GITHUB_REF_NAME @f --title "Comandas do Sol $env:GITHUB_REF_NAME" --notes-file instalador/NOTAS.md }
+          else { gh release upload $env:GITHUB_REF_NAME @f --clobber; if (-not $LASTEXITCODE) { gh release edit $env:GITHUB_REF_NAME --title "Comandas do Sol $env:GITHUB_REF_NAME" --notes-file instalador/NOTAS.md } }
           exit $LASTEXITCODE

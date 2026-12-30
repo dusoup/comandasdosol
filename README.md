@@ -1,8 +1,8 @@
-# Comanda
+# Comandas do Sol
 
 Sistema de comandas para restaurante, bar e lanchonete. Roda num computador do próprio restaurante e atende celulares, tablets e telas pelo Wi-Fi. **Os pedidos continuam funcionando sem internet.**
 
-- **[Baixar para Windows](https://github.com/dusoup/comandasdosol/releases/latest)**: `Comanda-Instalador.exe`
+- **[Baixar para Windows](https://github.com/dusoup/comandasdosol/releases/latest)**: `ComandasDoSol-Instalador.exe`
 - **[Testar a demonstração](https://dusoup.github.io/comandasdosol/)**: no navegador, com dados de exemplo
 
 ## O que faz
@@ -34,7 +34,7 @@ Precisa do Node.js 22.16 ou mais novo. O servidor não tem dependências.
 npm start        # abre em http://localhost:8090
 npm test         # servidor real, com impressora e Focus NFe simuladas
 npm run demo     # gera a demonstração em dist/demo
-npm ci && npm run exe   # no Windows, gera dist/Comanda.exe
+npm ci && npm run exe   # no Windows, gera dist/ComandasDoSol.exe
 ```
 
 | Pasta | Conteúdo |
